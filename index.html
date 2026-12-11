@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navidad en Zaragoza — Brief Creativo & Storyboard 9:16</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            studio: '#09090b',
+            panel: '#11131a',
+            navidad: '#f59e0b',
+            horaazul: '#38bdf8',
+            cachirulo: '#dc2626',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            script: ['Courier Prime', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Estilo Boceto Lápiz B/N para Storyboard */
+    .storyboard-sketch svg {
+      filter: grayscale(100%) contrast(155%) brightness(115%);
+    }
+    .storyboard-sketch img {
+      filter: grayscale(100%) contrast(135%);
+    }
+
+    /* Scrollbar oscuro elegante */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f1117;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+
+    /* Estilos de impresión / PDF */
+    @media print {
+      header, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #09090b !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- =================================================================== -->
+  <!-- BARRA SUPERIOR FIJA                                                 -->
+  <!-- =================================================================== -->
+  <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/80 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <!-- Fila 1: Marca + Selector de 2 Opciones + Acciones -->
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <!-- Logo y Título -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500/20 to-sky-500/20 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="7" y="2" width="10" height="20" rx="2.5"></rect>
+              <path d="M11 18h2"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 id="header-project-title" class="font-serif text-lg sm:text-xl font-bold text-zinc-100 truncate">LA NAVIDAD QUE NOS UNE</h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/25 shrink-0">
+                9:16 Vertical
+              </span>
+            </div>
+            <p class="text-[11px] text-zinc-400 truncate">Concurso Navidad Ayuntamiento de Zaragoza · Brief & Storyboard</p>
+          </div>
+        </div>
+
+        <!-- SELECTOR MUY VISIBLE DE 2 OPCIONES DE GUIÓN -->
+        <div class="flex flex-wrap items-center gap-2 bg-zinc-900/90 p-1.5 rounded-2xl border border-zinc-800">
+          <button id="opt-btn-opt1" onclick="switchOption('opt1')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+            <span>Opción 1: Lo que no se pierde</span>
+            <span class="text-[10px] opacity-70 hidden sm:inline">(~1:38)</span>
+          </button>
+          <button id="opt-btn-opt2" onclick="switchOption('opt2')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span>Opción 2: La Navidad que nos une</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-[9px] font-bold uppercase tracking-wider border border-amber-500/30">Nueva</span>
+          </button>
+        </div>
+
+        <!-- Botones de acción globales -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 no-print">
+          <button onclick="openCompareModal()" class="px-3 py-2 text-xs font-semibold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 rounded-xl transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h2m6-14h2a2 2 0 012 2v12a2 2 0 01-2 2h-2M12 3v18"/></svg>
+            Comparar opciones
+          </button>
+          <button onclick="window.print()" class="px-2.5 py-2 text-xs font-medium text-zinc-300 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-xl transition flex items-center gap-1.5" title="Imprimir / PDF">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span class="hidden md:inline">Imprimir / PDF</span>
+          </button>
+          <button onclick="exportJSON()" class="px-2.5 py-2 text-xs font-medium text-zinc-300 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-xl transition flex items-center gap-1.5" title="Exportar JSON">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            <span class="hidden md:inline">Exportar JSON</span>
+          </button>
+          <button onclick="openResetModal()" class="px-2.5 py-2 text-xs font-medium text-red-300 bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 rounded-xl transition flex items-center gap-1.5" title="Restablecer originales">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span class="hidden lg:inline">Restablecer</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Fila 2: Navegación de 3 Pestañas + Indicador rápido de duración -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-3 pt-2.5 border-t border-zinc-800/80 no-print">
+        <nav class="flex items-center gap-1.5 overflow-x-auto" aria-label="Pestañas principales">
+          <button id="tab-btn-brief" onclick="switchTab('brief')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            1. Brief Creativo
+          </button>
+          <button id="tab-btn-script" onclick="switchTab('script')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            2. Guion Literario
+          </button>
+          <button id="tab-btn-storyboard" onclick="switchTab('storyboard')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            3. Storyboard y Planos
+            <span id="shots-count-badge" class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500/20 text-amber-300">14</span>
+          </button>
+        </nav>
+
+        <!-- Duración en tiempo real -->
+        <div class="flex items-center gap-3 bg-zinc-900/80 px-3 py-1.5 rounded-xl border border-zinc-800 self-start sm:self-auto">
+          <span class="text-[11px] text-zinc-400">Duración planos:</span>
+          <span id="header-duration-text" class="text-xs font-bold text-emerald-400">1:35 / 2:00</span>
+          <div class="w-20 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+            <div id="header-duration-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 79%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================================================================== -->
+  <!-- CONTENIDO PRINCIPAL                                                 -->
+  <!-- =================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- =============================================================== -->
+    <!-- PESTAÑA 1: BRIEF CREATIVO                                       -->
+    <!-- =============================================================== -->
+    <section id="view-brief" class="space-y-6">
+      <div class="bg-panel rounded-2xl border border-zinc-800/90 p-6 sm:p-8 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-zinc-800">
+          <div>
+            <span id="brief-option-tag" class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Opción 2 · Activa</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-zinc-100 mt-1">Brief Creativo de Producción</h2>
+          </div>
+          <span class="inline-flex items-center gap-2 text-xs text-zinc-400 bg-zinc-900 px-3 py-1.5 rounded-full border border-zinc-800 self-start">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Guardado independiente activo
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Título del Cortometraje</label>
+            <input id="brief-title" type="text" class="w-full rounded-xl border border-zinc-800 bg-zinc-950/70 px-4 py-2.5 text-sm font-serif font-bold text-zinc-100 focus:border-amber-500 focus:ring-1 focus:ring-amber-500/40 outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Subtítulo / Formato</label>
+            <input id="brief-subtitle" type="text" class="w-full rounded-xl border border-zinc-800 bg-zinc-950/70 px-4 py-2.5 text-sm text-zinc-200 focus:border-amber-500 outline-none transition" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Concepto Central</label>
+            <textarea id="brief-concept" rows="2" class="w-full rounded-xl border border-zinc-800 bg-zinc-950/70 px-4 py-3 text-sm text-zinc-200 focus:border-amber-500 outline-none transition"></textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Objetivo Emocional</label>
+            <textarea id="brief-objective" rows="3" class="w-full rounded-xl border border-zinc-800 bg-zinc-950/70 px-4 py-3 text-sm text-zinc-200 focus:border-amber-500 outline-none transition"></textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Papel de la Jota Aragonesa</label>
+            <textarea id="brief-jota" rows="3" class="w-full rounded-xl border border-zinc-800 bg-zinc-950/70 px-4 py-3 text-sm text-zinc-200 focus:border-amber-500 outline-none transition"></textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Duración Objetivo</label>
+            <input id="brief-duration" type="text" class="w-full rounded-xl border border-zinc-800 bg-zinc-950/70 px-4 py-2.5 text-sm text-zinc-200 focus:border-amber-500 outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Lema / Texto Final</label>
+            <input id="brief-tagline" type="text" class="w-full rounded-xl border border-zinc-800 bg-zinc-950/70 px-4 py-2.5 text-sm font-serif italic text-amber-300 focus:border-amber-500 outline-none transition" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Paleta Cromática & Diseño Sonoro -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Paleta Visual Editable -->
+        <div class="bg-panel rounded-2xl border border-zinc-800/90 p-6 shadow-xl">
+          <h3 class="font-serif text-xl font-bold text-zinc-100 mb-1">Paleta Cromática Visual</h3>
+          <p class="text-xs text-zinc-400 mb-4">Haz clic en cualquier muestra de color para ajustarla si lo necesitáis.</p>
+          <div id="palette-container" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"></div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Notas de Fotografía e Iluminación</label>
+          <textarea id="brief-visual-notes" rows="3" class="w-full rounded-xl border border-zinc-800 bg-zinc-950/70 px-4 py-3 text-sm text-zinc-200 focus:border-amber-500 outline-none transition"></textarea>
+        </div>
+
+        <!-- Diseño Sonoro -->
+        <div class="bg-panel rounded-2xl border border-zinc-800/90 p-6 shadow-xl flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-zinc-100 mb-1">Música y Diseño Sonoro</h3>
+            <p class="text-xs text-zinc-400 mb-4">Claves de audio para que el corto suene cinematográfico y emotivo.</p>
+            <textarea id="brief-sound-notes" rows="7" class="w-full rounded-xl border border-zinc-800 bg-zinc-950/70 px-4 py-3 text-sm text-zinc-200 leading-relaxed focus:border-amber-500 outline-none transition"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reparto de Roles (3 chicos) + Checklist interactivo -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-panel rounded-2xl border border-zinc-800/90 p-6 shadow-xl">
+          <h3 class="font-serif text-xl font-bold text-zinc-100 mb-1">Reparto de Roles (Equipo de 3 Chicos)</h3>
+          <p class="text-xs text-zinc-400 mb-4">Organizad quién hace cada función durante el rodaje en casa y por el centro.</p>
+          <div id="roles-container" class="space-y-3"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-panel rounded-2xl border border-zinc-800/90 p-6 shadow-xl flex flex-col">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="font-serif text-xl font-bold text-zinc-100">Checklist de Rodaje</h3>
+            <span id="checklist-progress" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-amber-400">0/0</span>
+          </div>
+          <p class="text-xs text-zinc-400 mb-4">Atrezzo, casting y equipo listo antes de pulsar REC.</p>
+          <div id="checklist-container" class="space-y-2 flex-1 mb-4 max-h-72 overflow-y-auto pr-1"></div>
+          <div class="flex gap-2 pt-3 border-t border-zinc-800 no-print">
+            <input id="new-checklist-input" type="text" placeholder="Añadir tarea o atrezzo..." class="flex-1 rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-100 focus:border-amber-500 outline-none" onkeydown="if(event.key==='Enter') addChecklistItem()" />
+            <button onclick="addChecklistItem()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold transition">Añadir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- PESTAÑA 2: GUION LITERARIO (EXCLUSIVO GUION)                    -->
+    <!-- =============================================================== -->
+    <section id="view-script" class="hidden space-y-6">
+      <!-- Barra de herramientas del guion -->
+      <div class="bg-panel rounded-2xl border border-zinc-800/90 p-4 sm:p-5 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+            <button id="script-mode-read" onclick="setScriptMode('read')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">
+              Modo Lectura / Ensayo
+            </button>
+            <button id="script-mode-edit" onclick="setScriptMode('edit')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">
+              Modo Edición
+            </button>
+          </div>
+
+          <!-- Toggle Papel Crema / Alto Contraste Oscuro en Modo Lectura -->
+          <button id="script-theme-toggle" onclick="toggleScriptReadTheme()" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-300 transition">
+            Tema: Papel Crema
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <div class="px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-300">
+            Palabras habladas: <strong id="script-word-count" class="text-amber-400">0</strong>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-sky-500/10 border border-sky-500/25 text-sky-300">
+            Duración hablada est.: <strong id="script-est-time">0:00</strong>
+          </div>
+          <button id="btn-add-scene" onclick="addScriptScene()" class="hidden px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold transition">
+            + Nueva Escena
+          </button>
+        </div>
+      </div>
+
+      <!-- Contenedor exclusivo del guion -->
+      <div id="script-content-container" class="max-w-4xl mx-auto"></div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- PESTAÑA 3: STORYBOARD Y PLANOS (9:16)                           -->
+    <!-- =============================================================== -->
+    <section id="view-storyboard" class="hidden space-y-6">
+      <!-- Barra superior del Storyboard -->
+      <div class="bg-panel rounded-2xl border border-zinc-800/90 p-4 sm:p-5 shadow-xl space-y-4 no-print">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <!-- Progreso de duración detallada -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 flex-1">
+            <div class="min-w-[210px]">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="text-zinc-400 font-medium">Duración total de planos</span>
+                <span id="sb-duration-text" class="font-bold text-emerald-400">1:35 (Ideal 1:30–1:40)</span>
+              </div>
+              <div class="w-full h-2 bg-zinc-900 rounded-full overflow-hidden border border-zinc-800">
+                <div id="sb-duration-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 79%;"></div>
+              </div>
+            </div>
+            <p id="sb-duration-warning" class="hidden text-xs text-red-400 font-semibold bg-red-500/10 border border-red-500/25 px-3 py-1.5 rounded-xl">
+              ⚠️ Supera el máximo de 2:00 del concurso
+            </p>
+          </div>
+
+          <!-- Botón Añadir Plano -->
+          <button onclick="addNewShot()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            + Añadir plano
+          </button>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-3 border-t border-zinc-800/80">
+          <!-- Filtro dinámico por escena/bloque -->
+          <div id="scene-filters-container" class="flex flex-wrap items-center gap-1.5"></div>
+
+          <!-- Toggles visuales -->
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-zinc-950 px-3 py-1.5 rounded-xl border border-zinc-800">
+              <input id="toggle-guides" type="checkbox" checked onchange="toggleGuides(this.checked)" class="w-4 h-4 rounded accent-amber-500" />
+              <span class="text-xs font-medium text-zinc-200">Guías de encuadre 9:16</span>
+            </label>
+
+            <div class="inline-flex items-center bg-zinc-950 p-1 rounded-xl border border-zinc-800 text-xs">
+              <button id="style-btn-color" onclick="setVisualStyle('color')" class="px-2.5 py-1 rounded-lg font-semibold transition">Color Mood</button>
+              <button id="style-btn-sketch" onclick="setVisualStyle('sketch')" class="px-2.5 py-1 rounded-lg font-semibold transition">Boceto Lápiz B/N</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de Planos -->
+      <div id="storyboard-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- MODAL: COMPARAR OPCIONES CARA A CARA                                -->
+  <!-- =================================================================== -->
+  <div id="compare-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeCompareModal()"></div>
+    <div class="relative bg-panel border border-zinc-800 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-zinc-800 flex items-center justify-between bg-zinc-950/80">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Decisión Creativa</span>
+          <h3 class="font-serif text-xl font-bold text-zinc-100">Comparativa de Opciones de Guion</h3>
+        </div>
+        <button onclick="closeCompareModal()" class="p-2 rounded-xl hover:bg-zinc-800 text-zinc-400 transition">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Tarjeta Opción 1 -->
+          <div class="rounded-2xl bg-zinc-950/80 border border-sky-500/30 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 text-xs font-bold">OPCIÓN 1</span>
+              <span class="text-xs text-zinc-400 font-semibold">~1:38 – 1:42</span>
+            </div>
+            <h4 class="font-serif text-xl font-bold text-zinc-100">Lo que no se pierde</h4>
+            <div class="space-y-2.5 text-xs text-zinc-300 leading-relaxed">
+              <p><strong class="text-sky-300">Concepto:</strong> Monólogo interior y nostalgia paseando solo por Zaragoza.</p>
+              <p><strong class="text-sky-300">Tono:</strong> Introspectivo, poético y melancólico; peso en la voz en off del nieto.</p>
+              <p><strong class="text-sky-300">Rodaje / Reparto:</strong> Más sencillo logísticamente (solo el nieto en calle y casa + voz de la abuela + bailadora).</p>
+              <p><strong class="text-sky-300">Papel de la Jota:</strong> Mención directa y emotiva a la UNESCO ("el patrimonio no está en los libros").</p>
+              <p><strong class="text-sky-300">Final:</strong> Íntimo en casa abriendo el regalo con nota y fundido de luces del belén al Pilar.</p>
+            </div>
+            <button onclick="switchOption('opt1'); closeCompareModal();" class="w-full mt-2 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs font-bold border border-sky-500/30 transition">
+              Activar Opción 1
+            </button>
+          </div>
+
+          <!-- Tarjeta Opción 2 -->
+          <div class="rounded-2xl bg-zinc-950/80 border border-amber-500/40 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">OPCIÓN 2 · NUEVA</span>
+              <span class="text-xs text-zinc-400 font-semibold">~1:35</span>
+            </div>
+            <h4 class="font-serif text-xl font-bold text-zinc-100">La Navidad que nos une</h4>
+            <div class="space-y-2.5 text-xs text-zinc-300 leading-relaxed">
+              <p><strong class="text-amber-300">Concepto:</strong> La Navidad son las personas y las tradiciones que pasan de generación en generación.</p>
+              <p><strong class="text-amber-300">Tono:</strong> Cálido, dialogado, luminoso y familiar; química viva entre nieto y abuela.</p>
+              <p><strong class="text-amber-300">Rodaje / Reparto:</strong> Requiere grabar escena de cena de Nochebuena con familia/abuela en persona + bailadora.</p>
+              <p><strong class="text-amber-300">Papel de la Jota:</strong> Giro entrañable: el nieto descubre que su abuela bailaba jota de joven.</p>
+              <p><strong class="text-amber-300">Final:</strong> Entrega en persona del paquete en la mesa de Nochebuena (castañuelas / foto antigua).</p>
+            </div>
+            <button onclick="switchOption('opt2'); closeCompareModal();" class="w-full mt-2 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold transition">
+              Activar Opción 2
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL LATERAL: EDITOR DE PLANO                                      -->
+  <!-- =================================================================== -->
+  <div id="shot-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeShotModal()"></div>
+    <div class="absolute inset-y-0 right-0 max-w-2xl w-full bg-panel border-l border-zinc-800 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-zinc-800 flex items-center justify-between bg-zinc-950">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Editor de Plano 9:16</span>
+          <h3 id="modal-shot-heading" class="font-serif text-xl font-bold text-zinc-100">Editar Plano</h3>
+        </div>
+        <button onclick="closeShotModal()" class="p-2 rounded-xl hover:bg-zinc-800 text-zinc-400 transition">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-5">
+        <input type="hidden" id="edit-shot-index" />
+
+        <!-- Previsualización + Selector SVG / Subir foto -->
+        <div class="flex flex-col sm:flex-row gap-5 items-start bg-zinc-950/80 p-4 rounded-2xl border border-zinc-800">
+          <div id="modal-svg-preview" class="w-28 aspect-[9/16] rounded-xl overflow-hidden shadow-lg border border-zinc-700 shrink-0 bg-zinc-900 relative mx-auto sm:mx-0"></div>
+          <div class="flex-1 space-y-3 w-full">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Galería de Ilustraciones SVG (9:16)</label>
+              <select id="edit-shot-svgKey" onchange="updateModalPreview()" class="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs text-zinc-100 focus:border-amber-500 outline-none"></select>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="cursor-pointer px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 hover:bg-zinc-800 text-xs font-semibold text-zinc-200 transition inline-flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                Subir foto propia
+                <input id="edit-shot-upload" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+              </label>
+              <button id="btn-clear-custom-img" type="button" onclick="clearCustomImage()" class="hidden px-3 py-2 rounded-xl bg-red-500/15 text-red-300 text-xs font-semibold hover:bg-red-500/25 transition">
+                Quitar foto
+              </button>
+            </div>
+            <p class="text-[11px] text-zinc-500">Elige una ilustración vectorial del storyboard o sube una foto real de localización.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Título del plano</label>
+            <input id="edit-shot-title" type="text" class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 focus:border-amber-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Duración (seg)</label>
+            <input id="edit-shot-duration" type="number" min="1" max="60" class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm font-bold text-amber-400 focus:border-amber-500 outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Escena / Bloque</label>
+            <input id="edit-shot-scene" type="text" class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 focus:border-amber-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Localización</label>
+            <input id="edit-shot-location" type="text" class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 focus:border-amber-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Tipo de plano</label>
+            <input id="edit-shot-shotType" type="text" class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 focus:border-amber-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Ángulo</label>
+            <input id="edit-shot-angle" type="text" class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 focus:border-amber-500 outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Movimiento de cámara</label>
+            <input id="edit-shot-movement" type="text" class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 focus:border-amber-500 outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 mb-1">Descripción visual</label>
+          <textarea id="edit-shot-description" rows="3" class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-200 focus:border-amber-500 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 mb-1">Audio / Diálogo asociado</label>
+          <textarea id="edit-shot-audio" rows="2" class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm font-script text-amber-200 focus:border-amber-500 outline-none"></textarea>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-zinc-800 bg-zinc-950 flex items-center justify-end gap-3">
+        <button onclick="closeShotModal()" class="px-4 py-2 rounded-xl border border-zinc-700 text-sm font-medium text-zinc-300 hover:bg-zinc-800 transition">Cancelar</button>
+        <button onclick="saveShotModal()" class="px-5 py-2 rounded-xl bg-amber-500 text-zinc-950 text-sm font-bold hover:bg-amber-400 transition">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL CONFIRMACIÓN RESTABLECER                                      -->
+  <!-- =================================================================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeResetModal()"></div>
+    <div class="relative bg-panel border border-zinc-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 class="font-serif text-xl font-bold text-zinc-100 mb-2">¿Restablecer datos originales?</h3>
+      <p class="text-sm text-zinc-400 mb-6">Se restaurarán los datos originales de la opción activa actual (Brief, Guion y Storyboard). La otra opción no se verá afectada.</p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-zinc-700 text-sm font-medium text-zinc-300 hover:bg-zinc-800 transition">Cancelar</button>
+        <button onclick="confirmResetOption()" class="px-4 py-2 rounded-xl bg-red-600 text-white text-sm font-bold hover:bg-red-500 transition">Sí, restablecer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-zinc-900 text-zinc-100 px-4 py-2.5 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2 border border-amber-500/40">
+      <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+      <span id="toast-msg">Guardado</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GALERÍA DE ILUSTRACIONES SVG 9:16 (180x320) PARA AMBAS OPCIONES
+    // =========================================================================
+    const SVG_LIBRARY = {
+      belen_luces: {
+        label: 'Belén jotero + luces cálidas',
+        svg: `<svg viewBox="0 0 180 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <defs><radialGradient id="gbl" cx="50%" cy="62%" r="58%"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.7"/><stop offset="100%" stop-color="#18120e"/></radialGradient></defs>
+          <rect width="180" height="320" fill="url(#gbl)"/>
+          <path d="M20,250 L90,165 L160,250" stroke="#78350f" stroke-width="7" fill="none"/>
+          <rect x="20" y="250" width="140" height="22" fill="#451a03"/>
+          <circle cx="52" cy="212" r="4" fill="#fef08a"/><circle cx="90" cy="180" r="5" fill="#fde047"/><circle cx="128" cy="212" r="4" fill="#fef08a"/>
+          <circle cx="72" cy="218" r="7" fill="#fde68a"/><path d="M62,250 L66,226 L78,226 L82,250 Z" fill="#1e293b"/>
+          <circle cx="108" cy="220" r="7" fill="#fde68a"/><path d="M98,250 L102,228 L114,228 L118,250 Z" fill="#991b1b"/>
+          <path d="M125,85 Q112,145 108,195" stroke="#e5b899" stroke-width="11" stroke-linecap="round"/>
+        </svg>`
+      },
+      belen_periodico: {
+        label: 'Manos + Belén en periódico + Móvil',
+        svg: `<svg viewBox="0 0 180 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="320" fill="#231710"/>
+          <polygon points="24,112 154,100 160,218 20,226" fill="#e7dec8" opacity="0.9"/>
+          <line x1="36" y1="128" x2="108" y2="122" stroke="#a8997d" stroke-width="2"/>
+          <circle cx="90" cy="152" r="10" fill="#fde68a"/><path d="M78,150 Q90,138 102,150" fill="#991b1b"/>
+          <path d="M76,192 L81,162 L99,162 L104,192 Z" fill="#1e293b"/>
+          <rect x="112" y="28" width="48" height="78" rx="7" fill="#0f172a" stroke="#64748b" stroke-width="1.5" transform="rotate(8 136 67)"/>
+          <circle cx="136" cy="58" r="8" fill="#f59e0b"/>
+          <path d="M98,58 Q92,66 98,74" stroke="#fbbf24" stroke-width="1.8" fill="none"/>
+        </svg>`
+      },
+      nieto_llamada: {
+        label: 'Nieto llamando y mirando al lado',
+        svg: `<svg viewBox="0 0 180 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <defs><radialGradient id="gnl" cx="25%" cy="35%" r="65%"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35"/><stop offset="100%" stop-color="#14110f"/></radialGradient></defs>
+          <rect width="180" height="320" fill="url(#gnl)"/>
+          <circle cx="34" cy="54" r="14" fill="#fbbf24" opacity="0.22"/><circle cx="144" cy="70" r="10" fill="#f59e0b" opacity="0.18"/>
+          <path d="M22,320 C28,242 48,218 90,218 C132,218 152,242 158,320 Z" fill="#334155"/>
+          <ellipse cx="90" cy="152" rx="34" ry="42" fill="#e5b899"/>
+          <path d="M55,146 C54,110 72,100 92,100 C115,100 128,116 125,146 C116,126 104,120 90,120 C74,120 62,128 55,146 Z" fill="#18181b"/>
+          <circle cx="82" cy="150" r="2.5" fill="#0f172a"/><circle cx="106" cy="150" r="2.5" fill="#0f172a"/>
+          <path d="M80,170 Q92,180 104,170" stroke="#7c2d12" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <rect x="118" y="158" width="16" height="34" rx="4" fill="#0f172a" stroke="#64748b" stroke-width="1.2" transform="rotate(14 126 175)"/>
+        </svg>`
+      },
+      luces_alfonso_pilar: {
+        label: 'Luces Calle Alfonso y El Pilar',
+        svg: `<svg viewBox="0 0 180 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="glap" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#091124"/><stop offset="60%" stop-color="#1e3a5f"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>
+          <rect width="180" height="320" fill="url(#glap)"/>
+          <polygon points="0,0 50,55 66,320 0,320" fill="#111827"/><polygon points="180,0 130,55 114,320 180,320" fill="#111827"/>
+          <path d="M22,36 Q90,76 158,36" stroke="#fde68a" stroke-width="2.5" fill="none"/>
+          <path d="M36,92 Q90,124 144,92" stroke="#fbbf24" stroke-width="2.2" fill="none"/>
+          <path d="M48,142 Q90,168 132,142" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
+          <circle cx="90" cy="56" r="5" fill="#fef08a"/><circle cx="90" cy="108" r="4" fill="#fde047"/>
+          <rect x="74" y="218" width="6" height="48" fill="#fbbf24" opacity="0.5"/><rect x="100" y="218" width="6" height="48" fill="#fbbf24" opacity="0.5"/>
+          <path d="M74,266 Q90,234 106,266 Z" fill="#334155"/>
+        </svg>`
+      },
+      mercado_ferias: {
+        label: 'Puestos mercado navideño y ferias',
+        svg: `<svg viewBox="0 0 180 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="320" fill="#111c33"/>
+          <circle cx="132" cy="74" r="38" stroke="#f59e0b" stroke-width="2.5" fill="none" stroke-dasharray="6 5" opacity="0.7"/>
+          <circle cx="132" cy="74" r="22" stroke="#fde047" stroke-width="1.5" fill="none" opacity="0.5"/>
+          <polygon points="12,132 82,96 152,132" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
+          <rect x="20" y="132" width="124" height="122" fill="#451a03" stroke="#92400e" stroke-width="2"/>
+          <rect x="30" y="144" width="104" height="62" fill="#fef3c7" opacity="0.22"/>
+          <circle cx="42" cy="132" r="3.5" fill="#fde047"/><circle cx="82" cy="132" r="3.5" fill="#fbbf24"/><circle cx="122" cy="132" r="3.5" fill="#fde047"/>
+          <circle cx="56" cy="170" r="9" fill="#dc2626"/><circle cx="92" cy="174" r="10" fill="#f59e0b"/>
+        </svg>`
+      },
+      chocolate_churros: {
+        label: 'Chocolate con churros humeando',
+        svg: `<svg viewBox="0 0 180 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="320" fill="#1e2433"/>
+          <circle cx="35" cy="60" r="16" fill="#f59e0b" opacity="0.25"/><circle cx="145" cy="85" r="20" fill="#fbbf24" opacity="0.2"/>
+          <path d="M74,158 Q62,130 78,105 Q92,82 76,58" stroke="#f8fafc" stroke-width="3" fill="none" opacity="0.55" stroke-linecap="round"/>
+          <path d="M94,155 Q108,125 92,98 Q78,75 96,50" stroke="#f8fafc" stroke-width="2.5" fill="none" opacity="0.4" stroke-linecap="round"/>
+          <rect x="64" y="135" width="11" height="58" rx="5" fill="#d97706" transform="rotate(-14 69 164)"/>
+          <rect x="102" y="132" width="11" height="58" rx="5" fill="#b45309" transform="rotate(12 107 161)"/>
+          <polygon points="52,175 128,175 118,268 62,268" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <ellipse cx="90" cy="175" rx="38" ry="8" fill="#451a03"/>
+        </svg>`
+      },
+      abuelos_nietos: {
+        label: 'Abuelo de la mano con nieto',
+        svg: `<svg viewBox="0 0 180 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="320" fill="#152036"/>
+          <circle cx="36" cy="54" r="16" fill="#fbbf24" opacity="0.28"/><circle cx="142" cy="70" r="20" fill="#f59e0b" opacity="0.22"/>
+          <circle cx="62" cy="148" r="20" fill="#e2e8f0"/><path d="M32,320 L40,175 L84,175 L92,320 Z" fill="#1e293b"/>
+          <circle cx="122" cy="206" r="14" fill="#e5b899"/><path d="M100,320 L106,225 L138,225 L144,320 Z" fill="#991b1b"/>
+          <path d="M80,226 L108,242" stroke="#e5b899" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="94" cy="234" r="18" fill="#f59e0b" opacity="0.18"/>
+        </svg>`
+      },
+      nino_arbol: {
+        label: 'Niño fascinado ante el árbol de Navidad',
+        svg: `<svg viewBox="0 0 180 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="320" fill="#0d172a"/>
+          <polygon points="90,24 24,220 156,220" fill="#14532d" opacity="0.9"/>
+          <polygon points="90,14 95,28 85,28" fill="#fde047"/>
+          <circle cx="72" cy="90" r="4.5" fill="#fbbf24"/><circle cx="110" cy="112" r="4.5" fill="#ef4444"/>
+          <circle cx="60" cy="150" r="5" fill="#fde047"/><circle cx="102" cy="166" r="5" fill="#38bdf8"/>
+          <circle cx="126" cy="192" r="4.5" fill="#fbbf24"/><circle cx="52" cy="198" r="4.5" fill="#f59e0b"/>
+          <circle cx="90" cy="252" r="14" fill="#0f172a"/><path d="M68,320 L74,268 L106,268 L112,320 Z" fill="#1e293b"/>
+        </svg>`
+      },
+      arbol_deseos: {
+        label: 'Árbol de los Deseos con tarjetas',
+        svg: `<svg viewBox="0 0 180 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="320" fill="#162136"/>
+          <path d="M0,95 Q70,80 140,120" stroke="#451a03" stroke-width="5" fill="none"/>
+          <path d="M40,88 Q95,45 170,65" stroke="#451a03" stroke-width="4" fill="none"/>
+          <circle cx="35" cy="86" r="5" fill="#fde047"/><circle cx="115" cy="60" r="6" fill="#f59e0b"/>
+          <rect x="52" y="112" width="26" height="36" rx="3" fill="#fef9c3" transform="rotate(-6 65 130)"/>
+          <rect x="108" y="136" width="28" height="38" rx="3" fill="#fffbeb" transform="rotate(8 122 155)"/>
+          <circle cx="52" cy="222" r="26" fill="#334155"/><path d="M12,320 C18,265 34,252 62,252 C84,252 94,272 98,320 Z" fill="#1e293b"/>
+          <path d="M88,265 Q102,210 116,174" stroke="#e5b899" stroke-width="8" stroke-linecap="round" fill="none"/>
+        </svg>`
+      },
+      jota_manton: {
+        label: 'Manos ajustando el mantón de jota',
+        svg: `<svg viewBox="0 0 180 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="320" fill="#24150e"/>
+          <circle cx="150" cy="60" r="70" fill="#f59e0b" opacity="0.22"/>
+          <path d="M22,125 Q90,92 158,125 L140,220 L90,255 L40,220 Z" fill="#991b1b"/>
+          <circle cx="90" cy="165" r="14" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <circle cx="62" cy="145" r="8" fill="#f59e0b" opacity="0.8"/><circle cx="118" cy="145" r="8" fill="#f59e0b" opacity="0.8"/>
+          <line x1="65" y1="238" x2="65" y2="274" stroke="#fde68a" stroke-width="1.5"/>
+          <line x1="90" y1="255" x2="90" y2="290" stroke="#fde68a" stroke-width="1.5"/>
+          <line x1="115" y1="238" x2="115" y2="274" stroke="#fde68a" stroke-width="1.5"/>
+        </svg>`
+      },
+      jota_castanuelas_pies: {
+        label: 'Castañuelas y alpargatas marcando ritmo',
+        svg: `<svg viewBox="0 0 180 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="320" fill="#1e140f"/>
+          <ellipse cx="66" cy="84" rx="18" ry="22" fill="#451a03" stroke="#d97706" stroke-width="2" transform="rotate(-16 66 84)"/>
+          <ellipse cx="114" cy="84" rx="18" ry="22" fill="#451a03" stroke="#d97706" stroke-width="2" transform="rotate(16 114 84)"/>
+          <path d="M84,54 L90,40 L96,54" stroke="#fde047" stroke-width="2" fill="none"/>
+          <rect x="74" y="145" width="32" height="115" rx="12" fill="#f8fafc"/>
+          <path d="M74,165 L106,195 M106,165 L74,195 M74,205 L106,235 M106,205 L74,235" stroke="#0f172a" stroke-width="4.5"/>
+          <path d="M64,256 Q90,242 122,256 L130,276 Q90,288 58,274 Z" fill="#f1f5f9"/>
+        </svg>`
+      },
+      jota_giro_pilar: {
+        label: 'Giro de falda jotera + Basílica del Pilar',
+        svg: `<svg viewBox="0 0 180 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="gjgp" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="55%" stop-color="#1e3a5f"/><stop offset="100%" stop-color="#291a12"/></linearGradient></defs>
+          <rect width="180" height="320" fill="url(#gjgp)"/>
+          <rect x="26" y="45" width="12" height="95" fill="#f59e0b" opacity="0.35"/><rect x="142" y="45" width="12" height="95" fill="#f59e0b" opacity="0.35"/>
+          <path d="M58,130 Q90,78 122,130 Z" fill="#f59e0b" opacity="0.32"/>
+          <circle cx="90" cy="145" r="11" fill="#fde68a"/>
+          <path d="M82,162 Q58,132 68,108 M98,162 Q122,132 112,108" stroke="#fde68a" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M78,195 L102,195 L154,268 Q90,290 26,268 Z" fill="#991b1b"/>
+          <path d="M35,255 Q90,275 145,255" stroke="#fbbf24" stroke-width="3.5" fill="none"/>
+        </svg>`
+      },
+      mesa_nochebuena: {
+        label: 'Mesa de Nochebuena con velas y copas',
+        svg: `<svg viewBox="0 0 180 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="320" fill="#23160f"/>
+          <rect x="14" y="55" width="152" height="215" rx="10" fill="#7c2d12" opacity="0.45" stroke="#f59e0b" stroke-width="1.5"/>
+          <circle cx="52" cy="115" r="24" fill="#f8fafc" opacity="0.9"/><circle cx="128" cy="115" r="24" fill="#f8fafc" opacity="0.9"/>
+          <circle cx="52" cy="215" r="24" fill="#f8fafc" opacity="0.9"/><circle cx="128" cy="215" r="24" fill="#f8fafc" opacity="0.9"/>
+          <circle cx="90" cy="165" r="18" fill="#f59e0b" opacity="0.35"/>
+          <circle cx="90" cy="165" r="6" fill="#fef08a"/>
+          <circle cx="90" cy="95" r="8" fill="#fbbf24" opacity="0.5"/><circle cx="90" cy="235" r="8" fill="#fbbf24" opacity="0.5"/>
+        </svg>`
+      },
+      regalo_manos: {
+        label: 'Entrega y apertura del regalo (castañuelas / foto)',
+        svg: `<svg viewBox="0 0 180 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="320" fill="#241710"/>
+          <polygon points="24,100 156,100 166,248 14,248" fill="#d4a373"/>
+          <rect x="34" y="112" width="112" height="124" rx="6" fill="#faedcd"/>
+          <ellipse cx="68" cy="156" rx="17" ry="22" fill="#451a03" stroke="#92400e" stroke-width="2" transform="rotate(-12 68 156)"/>
+          <ellipse cx="110" cy="156" rx="17" ry="22" fill="#451a03" stroke="#92400e" stroke-width="2" transform="rotate(12 110 156)"/>
+          <rect x="46" y="190" width="88" height="36" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+          <text x="90" y="211" text-anchor="middle" font-size="7.5" font-family="serif" font-style="italic" fill="#991b1b">Recuerdo de jota</text>
+        </svg>`
+      },
+      placa_final: {
+        label: 'Corte a negro / Placa texto final',
+        svg: `<svg viewBox="0 0 180 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="320" fill="#09090b"/>
+          <circle cx="42" cy="72" r="22" fill="#f59e0b" opacity="0.14"/><circle cx="138" cy="242" r="28" fill="#38bdf8" opacity="0.12"/>
+          <line x1="48" y1="126" x2="132" y2="126" stroke="#f59e0b" stroke-width="1" opacity="0.6"/>
+          <text x="90" y="154" text-anchor="middle" font-size="9" font-family="serif" font-style="italic" fill="#fef3c7">Zaragoza.</text>
+          <text x="90" y="172" text-anchor="middle" font-size="8.5" font-family="sans-serif" font-weight="bold" letter-spacing="1" fill="#f59e0b">LA NAVIDAD QUE NOS UNE</text>
+          <line x1="48" y1="190" x2="132" y2="190" stroke="#f59e0b" stroke-width="1" opacity="0.6"/>
+        </svg>`
+      }
+    };
+
+    // =========================================================================
+    // 2. DATOS ORIGINALES DE LAS 2 OPCIONES
+    // =========================================================================
+    const DEFAULT_OPTIONS = {
+      opt1: {
+        id: 'opt1',
+        brief: {
+          title: 'Lo que no se pierde',
+          subtitle: 'Cortometraje | Navidad en Zaragoza | Formato Vertical 9:16',
+          duration: '1:35 – 1:42 (Máx. 2:00)',
+          concept: 'Mientras monta un belén jotero en casa, un joven llama a su abuela y revive en un paseo por la Zaragoza navideña los recuerdos que compartieron, descubriendo que el verdadero Patrimonio de la Humanidad se hereda en familia.',
+          objective: 'Tocar la fibra desde la nostalgia íntima y el monólogo interior del nieto, conectando el frío del cierzo exterior con el calor del hogar.',
+          jota: 'Mención directa y humana a la jota como Patrimonio Cultural Inmaterial de la UNESCO ("para mí el patrimonio de Zaragoza nunca ha estado en los libros").',
+          tagline: 'Hay tradiciones que no se aprenden. Se heredan. Feliz Navidad, Zaragoza.',
+          palette: [
+            { name: 'Hora Azul', hex: '#1e3a5f' },
+            { name: 'Luz Cálida', hex: '#f59e0b' },
+            { name: 'Sombra Hogar', hex: '#231710' },
+            { name: 'Cachirulo', hex: '#991b1b' }
+          ],
+          visualNotes: 'Exteriores en hora azul (17:45–18:15) para cielos azul intenso frente a luces doradas. Interiores con luz cálida de lámpara (2700K). Match cut final del belén al Pilar.',
+          soundNotes: 'Grabar a la abuela limpia aparte y aplicar filtro telefónico al inicio, desvaneciéndolo en el 0:52 al entrar la jota. Voz en off íntima del nieto. Piano minimalista + golpe seco de castañuelas y bandurria acústica.',
+          roles: [
+            { role: 'Actor / Nieto', member: 'Chico 1', tasks: 'Escenas en casa y paseo por el centro, locución de voz en off.' },
+            { role: 'Cámara / Estabilizador', member: 'Chico 2', tasks: 'Encuadres verticales 9:16, 60fps en calle y jota, match cut final.' },
+            { role: 'Sonido / Iluminación', member: 'Chico 3', tasks: 'Grabación voz limpia, foco cálido portátil y atrezzo del belén.' }
+          ],
+          checklist: [
+            { text: 'Belén jotero + figura de jotera aparte para el cierre', done: true },
+            { text: 'Castañuelas antiguas + nota escrita a mano', done: true },
+            { text: 'Grabar audio limpio de la abuela', done: false },
+            { text: 'Sesión con bailadora de jota (alpargatas, mantón, falda)', done: false },
+            { text: 'Ruta hora azul: Calle Alfonso, Plaza del Pilar y Árbol de los Deseos', done: false }
+          ]
+        },
+        scriptScenes: [
+          {
+            id: 'o1_s1',
+            title: 'BLOQUE 1. LA LLAMADA',
+            timecode: '00:00 – 00:18',
+            blocks: [
+              { id: 'b1', type: 'IMAGEN', character: '', cue: '', text: 'Interior casa, atardecer. Manos del nieto sacando figuras de un belén jotero envueltas en papel de periódico viejo. El móvil está en altavoz sobre la mesa. Suena un tono.' },
+              { id: 'b2', type: 'DIÁLOGO', character: 'ABUELA', cue: 'filtro teléfono', text: '—¿Sí? ¿Hijo?' },
+              { id: 'b3', type: 'DIÁLOGO', character: 'NIETO', cue: 'sonriendo', text: '—¡Hola, abuela! Nada, que estoy aquí liado montando el belén y me ha dado por pensar en la cena. Qué ganas tengo ya de verte, de verdad.' },
+              { id: 'b4', type: 'DIÁLOGO', character: 'NIETO', cue: '', text: '—El otro día estuve dando una vuelta yo solo por el centro. Y no sé, me dio por acordarme de un montón de cosas.' }
+            ]
+          },
+          {
+            id: 'o1_s2',
+            title: 'BLOQUE 2. LA NOSTALGIA POR ZARAGOZA',
+            timecode: '00:18 – 00:52',
+            blocks: [
+              { id: 'b5', type: 'IMAGEN', character: '', cue: '', text: 'Calles de Zaragoza en hora azul: luces de Calle Alfonso y Paseo de la Independencia, puestos navideños, puesto de chocolate con churros, ferias con niños y abuelos, y el Árbol de los Deseos.' },
+              { id: 'b6', type: 'DIÁLOGO', character: 'NIETO', cue: 'V.O.', text: '—Me acerqué al puesto de chocolate con churros, el de siempre. Solo por olerlo. Y me acordé de cuando hacía un cierzo que cortaba la cara y tú me dabas el vaso caliente para que metiera las manos.' },
+              { id: 'b7', type: 'DIÁLOGO', character: 'NIETO', cue: 'V.O.', text: '—Me paré en el Árbol de los Deseos. De pequeño siempre pedía juguetes ahí... y el otro día, mirándolo, solo pensé que ojalá pudiera congelar estas Navidades un poco más.' }
+            ]
+          },
+          {
+            id: 'o1_s3',
+            title: 'BLOQUE 3. LA JOTA Y LA HERENCIA',
+            timecode: '00:52 – 01:18',
+            blocks: [
+              { id: 'b8', type: 'MÚSICA/AUDIO', character: '', cue: '', text: 'La voz de la abuela pierde el filtro telefónico. Golpe seco de castañuelas y entra bandurria acústica emotiva.' },
+              { id: 'b9', type: 'DIÁLOGO', character: 'ABUELA', cue: 'emocionada', text: '—Cuando era joven y salía a bailar la jota en estas fechas, muerta de frío, solo pensaba en que ese momento no se acabara nunca.' },
+              { id: 'b10', type: 'IMAGEN', character: '', cue: '', text: 'Chica preparándose para bailar jota: alpargatas, mantón, castañuelas, giro de falda a cámara lenta intercalado con la Basílica del Pilar iluminada.' },
+              { id: 'b11', type: 'DIÁLOGO', character: 'NIETO', cue: 'V.O.', text: '—Ahora todo el mundo habla de que la jota es Patrimonio de la Humanidad... Pero para mí el patrimonio de Zaragoza nunca ha estado en los libros. Ha estado en tus pasos, en tus manos.' }
+            ]
+          },
+          {
+            id: 'o1_s4',
+            title: 'BLOQUE 4. EL REGALO Y EL BELÉN',
+            timecode: '01:18 – 01:42',
+            blocks: [
+              { id: 'b12', type: 'IMAGEN', character: '', cue: '', text: 'En casa de noche, el nieto abre un paquete junto al belén con castañuelas antiguas y una nota: "Para que nunca se pierda el paso. Te quiere, la abuela." Coloca la última figura jotera y enciende las luces del belén.' },
+              { id: 'b13', type: 'TRANSICIÓN', character: '', cue: '', text: 'Match cut: las luces desenfocadas del belén se funden con las luces de la Plaza del Pilar de noche.' },
+              { id: 'b14', type: 'TEXTO EN PANTALLA', character: '', cue: '', text: 'Hay tradiciones que no se aprenden. Se heredan. — Feliz Navidad, Zaragoza.' }
+            ]
+          }
+        ],
+        shots: [
+          { scene: 'B1', duration: 6, title: 'Belén jotero en periódico + móvil', shotType: 'Plano Detalle', angle: 'Cenital', movement: 'Estático', location: 'Casa', svgKey: 'belen_periodico', customImg: '', description: 'Manos sacando figuras del belén de papel de periódico con el móvil en altavoz.', audio: 'Tono de llamada. ABUELA: "¿Sí? ¿Hijo?"' },
+          { scene: 'B1', duration: 10, title: 'Nieto sonriendo al teléfono', shotType: 'Plano Medio Corto', angle: 'Normal', movement: 'Estático', location: 'Casa', svgKey: 'nieto_llamada', customImg: '', description: 'Habla con cariño sobre las ganas de verla en la cena y su paseo por el centro.', audio: 'NIETO: "Qué ganas tengo ya de verte..."' },
+          { scene: 'B2', duration: 7, title: 'Luces Calle Alfonso e Independencia', shotType: 'Plano General', angle: 'Contrapicado', movement: 'Travelling', location: 'Calle Alfonso', svgKey: 'luces_alfonso_pilar', customImg: '', description: 'Arcos de luces navideñas contra cielo azul oscuro y nieto caminando.', audio: 'Entra piano suave + V.O. Nieto.' },
+          { scene: 'B2', duration: 7, title: 'Puestos navideños de la Plaza', shotType: 'Plano Detalle', angle: 'Normal', movement: 'Paneo', location: 'Plaza del Pilar', svgKey: 'mercado_ferias', customImg: '', description: 'Casetas de madera, adornos y ambiente navideño.', audio: 'NIETO (V.O.): "Pasé por los puestos..."' },
+          { scene: 'B2', duration: 8, title: 'Chocolate con churros humeando', shotType: 'Primer Plano', angle: 'Normal', movement: 'Cámara lenta 60fps', location: 'Centro', svgKey: 'chocolate_churros', customImg: '', description: 'Vapor denso subiendo del vaso caliente de chocolate con churros.', audio: 'NIETO (V.O.): "Cuando hacía cierzo..."' },
+          { scene: 'B2', duration: 7, title: 'Ferias y abuelos con nietos', shotType: 'Plano Medio', angle: 'Normal', movement: 'Cámara lenta 60fps', location: 'Plaza del Pilar', svgKey: 'abuelos_nietos', customImg: '', description: 'Niños tirando del abrigo de sus abuelos junto a las atracciones.', audio: 'NIETO (V.O.): "Como hacía yo contigo..."' },
+          { scene: 'B2', duration: 9, title: 'Parada en el Árbol de los Deseos', shotType: 'Primer Plano', angle: 'Normal', movement: 'Travelling', location: 'Plaza del Pilar', svgKey: 'arbol_deseos', customImg: '', description: 'Tarjetitas moviéndose con el viento; el nieto acaricia una.', audio: 'NIETO (V.O.): "De pequeño pedía juguetes..."' },
+          { scene: 'B3', duration: 6, title: 'Alpargatas y castañuelas de jota', shotType: 'Plano Detalle', angle: 'Picado', movement: 'Cámara lenta 60fps', location: 'Estudio Jota', svgKey: 'jota_castanuelas_pies', customImg: '', description: 'Cintas negras atándose y golpe seco de castañuelas.', audio: 'Desaparece filtro telefónico + bandurria.' },
+          { scene: 'B3', duration: 6, title: 'Mantón bordado sobre los hombros', shotType: 'Plano Medio', angle: 'Normal', movement: 'Cámara lenta 60fps', location: 'Estudio Jota', svgKey: 'jota_manton', customImg: '', description: 'Movimiento cálido del mantón bordado con luz lateral.', audio: 'ABUELA: "Cuando era joven y bailaba..."' },
+          { scene: 'B3', duration: 8, title: 'Giro de falda + Basílica del Pilar', shotType: 'Plano General', angle: 'Contrapicado', movement: 'Cámara lenta 60fps', location: 'Estudio / Pilar', svgKey: 'jota_giro_pilar', customImg: '', description: 'Giro amplio de falda jotera intercalado con el Pilar iluminado.', audio: 'NIETO (V.O.): "Patrimonio de la Humanidad..."' },
+          { scene: 'B3', duration: 6, title: 'Abrazo familiar en la Plaza', shotType: 'Primer Plano', angle: 'Normal', movement: 'Estático', location: 'Plaza del Pilar', svgKey: 'abuelos_nietos', customImg: '', description: 'Abuela y nieta sonriendo abrazadas bajo las luces.', audio: 'NIETO (V.O.): "En tus pasos, en tus manos."' },
+          { scene: 'B4', duration: 7, title: 'Apertura regalo: castañuelas y nota', shotType: 'Plano Detalle', angle: 'Picado', movement: 'Estático', location: 'Casa', svgKey: 'regalo_manos', customImg: '', description: 'Castañuelas antiguas y nota "Para que nunca se pierda el paso".', audio: 'Clímax suave de bandurria.' },
+          { scene: 'B4', duration: 6, title: 'Última figura jotera + luces belén', shotType: 'Primer Plano', angle: 'Normal', movement: 'Paneo', location: 'Casa', svgKey: 'belen_luces', customImg: '', description: 'Coloca la última jotera y enciende las lucecitas del belén.', audio: 'NIETO (V.O.): "Nos vemos en Nochebuena."' },
+          { scene: 'B4', duration: 5, title: 'Fundido Belén → Pilar + Lema', shotType: 'Plano General', angle: 'Normal', movement: 'Match cut', location: 'Plaza del Pilar', svgKey: 'placa_final', customImg: '', description: 'Desenfoque dorado fundido con la Plaza del Pilar y texto final.', audio: 'Último toque de castañuela.' }
+        ]
+      },
+
+      opt2: {
+        id: 'opt2',
+        brief: {
+          title: 'LA NAVIDAD QUE NOS UNE',
+          subtitle: 'Cortometraje | Navidad en Zaragoza | Duración: 1:35 aprox.',
+          duration: '1:35 aprox. (Máx. 2:00)',
+          concept: 'La Navidad no son solamente las luces, los regalos o las celebraciones. Son los recuerdos que compartimos, las personas con las que vivimos esos momentos y las tradiciones que pasan de generación en generación.',
+          objective: 'Emocionar desde la calidez y la complicidad real entre abuela y nieto, mostrando una Zaragoza viva, familiar y llena de gestos cotidianos.',
+          jota: 'Giro entrañable en la Escena 3: el nieto descubre que su abuela también bailaba jota de joven, conectando el baile con el legado familiar y el regalo final.',
+          tagline: '«Porque el mejor regalo de la Navidad no es el que está debajo del árbol, sino las personas que están alrededor de la mesa». — ZARAGOZA. LA NAVIDAD QUE NOS UNE.',
+          palette: [
+            { name: 'Hora Azul', hex: '#38bdf8' },
+            { name: 'Dorado Navidad', hex: '#f59e0b' },
+            { name: 'Mesa Cálida', hex: '#291a12' },
+            { name: 'Rojo Jota', hex: '#dc2626' }
+          ],
+          visualNotes: 'Cámara cercana que transmite estar paseando por Zaragoza y descubriendo cada rincón. Contraste entre el azul frío de las calles iluminadas y la calidez dorada de la casa y la cena de Nochebuena.',
+          soundNotes: 'Diálogo natural y fluido entre nieto y abuela (alternado sobre planos de Zaragoza). En la Escena 3 (00:47) entra suavemente una jota instrumental que crece hasta alcanzar su punto más emotivo al abrir el regalo en Nochebuena.',
+          roles: [
+            { role: 'Actor / Nieto', member: 'Chico 1', tasks: 'Escenas del belén, llamada telefónica y cena de Nochebuena con la abuela.' },
+            { role: 'Cámara / Estabilizador', member: 'Chico 2', tasks: 'Travellings por Calle Alfonso y Plaza del Pilar, 60fps en jota y cenital de mesa.' },
+            { role: 'Sonido / Producción', member: 'Chico 3', tasks: 'Audio limpio de diálogos, coordinación de extras/familia en cena y atrezzo.' }
+          ],
+          checklist: [
+            { text: 'Belén con luces funcionales para Escenas 1 y 4', done: true },
+            { text: 'Paquete regalo con castañuelas, pañuelo o foto antigua de jotera', done: true },
+            { text: 'Coordinar escena de mesa de Nochebuena con abuela y familiares', done: false },
+            { text: 'Sesión con bailadora de jota (mantón, castañuelas, zapatos, giro)', done: false },
+            { text: 'Planos calle: Calle Alfonso, Pilar, mercado, feria, árbol y familias', done: false }
+          ]
+        },
+        scriptScenes: [
+          {
+            id: 'o2_s1',
+            title: 'ESCENA 1. UNA LLAMADA, MIL RECUERDOS',
+            timecode: '00:00 – 00:17',
+            blocks: [
+              { id: 'c1', type: 'IMAGEN', character: '', cue: '', text: 'Primeros planos del nieto montando el belén. Coloca algunas figuras, prepara el pequeño escenario y enciende las luces.\nCoge el móvil y llama a su abuela.' },
+              { id: 'c2', type: 'DIÁLOGO', character: 'NIETO', cue: '', text: '—¡Abuela!' },
+              { id: 'c3', type: 'DIÁLOGO', character: 'ABUELA', cue: '', text: '—¡Cariño! ¡Qué alegría! Ya tengo ganas de verte en Nochebuena, que parece que no llega nunca.' },
+              { id: 'c4', type: 'DIÁLOGO', character: 'NIETO', cue: '', text: '—¡Y yo, abuela! Oye, el otro día, paseando por el centro, pasé por aquella cafetería donde siempre íbamos a tomar chocolate con churros cuando llegaba la Navidad...' },
+              { id: 'c5', type: 'TRANSICIÓN', character: '', cue: '', text: 'El nieto mira hacia un lado. Corte a las calles de Zaragoza.' }
+            ]
+          },
+          {
+            id: 'o2_s2',
+            title: 'ESCENA 2. ZARAGOZA, LA NAVIDAD DE SIEMPRE',
+            timecode: '00:17 – 00:47',
+            blocks: [
+              { id: 'c6', type: 'IMAGEN', character: '', cue: '', text: 'Comienza una sucesión de planos de la Navidad zaragozana. La cámara debe transmitir la sensación de estar paseando por la ciudad y descubriendo cada rincón:\n- Luces de Navidad de la calle Alfonso.\n- La Plaza del Pilar iluminada.\n- Puestos del mercado navideño.\n- Niños mirando los adornos y las luces.\n- Atracciones y ambiente de la feria navideña.\n- Belenes y detalles de decoración.\n- Familias paseando.\n- Un abuelo comprando algo a su nieto.\n- Una abuela abrochándole el abrigo a su nieta.\n- Un abuelo cogiendo de la mano a un niño.\n- Una familia compartiendo un momento juntos.' },
+              { id: 'c7', type: 'DIÁLOGO', character: 'ABUELA', cue: '', text: '—¡Ay, hijo! Cómo olvidarlo... Si cada Navidad teníamos nuestras costumbres. Siempre acabábamos paseando por el centro, viendo las luces, los belenes... ¡Y tú querías pararte en todos los puestos!' },
+              { id: 'c8', type: 'DIÁLOGO', character: 'NIETO', cue: '', text: '—¡Y todavía me acuerdo de que nunca querías comprarme nada!' },
+              { id: 'c9', type: 'DIÁLOGO', character: 'ABUELA', cue: 'riendo', text: '—¡Porque ya tenías de todo, cariño!' },
+              { id: 'c10', type: 'DIÁLOGO', character: 'ABUELA', cue: 'tono más nostálgico', text: '—Qué rápido pasa el tiempo... Parece que fue ayer cuando te llevaba de la mano por esas calles. Para ti todo era nuevo, todo te hacía ilusión...' },
+              { id: 'c11', type: 'IMAGEN', character: '', cue: '', text: 'Un niño mirando fascinado el árbol de Navidad. Unas manos pequeñas sujetando las de su abuelo. Una sonrisa compartida entre abuela y nieta.' }
+            ]
+          },
+          {
+            id: 'o2_s3',
+            title: 'ESCENA 3. LAS TRADICIONES QUE NOS UNEN',
+            timecode: '00:47 – 01:10',
+            blocks: [
+              { id: 'c12', type: 'MÚSICA/AUDIO', character: '', cue: '', text: 'La música comienza a cambiar. Entra suavemente una jota instrumental.' },
+              { id: 'c13', type: 'DIÁLOGO', character: 'NIETO', cue: '', text: '—Abuela, ¿te acuerdas de cuando me llevabas a ver bailar la jota?' },
+              { id: 'c14', type: 'DIÁLOGO', character: 'ABUELA', cue: '', text: '—¡Claro que me acuerdo! Si yo también bailaba cuando era joven. Me ponía mi traje, me recogía el pelo y me iba con mis amigas. ¡No sabes lo feliz que era!' },
+              { id: 'c15', type: 'DIÁLOGO', character: 'NIETO', cue: '', text: '—¡Nunca me has contado eso, abuela!' },
+              { id: 'c16', type: 'DIÁLOGO', character: 'ABUELA', cue: '', text: '—Hay tantas cosas que todavía no sabes de mí...' },
+              { id: 'c17', type: 'IMAGEN', character: '', cue: '', text: 'La jota se convierte en protagonista visual:\n- Una chica preparándose para bailar.\n- Primer plano de las manos colocando el mantón.\n- Detalle de las castañuelas.\n- Los zapatos marcando el ritmo.\n- La falda girando.\n- Plano general de la bailarina ejecutando una jota.\nIntercalamos estos planos con imágenes de Zaragoza y de familias disfrutando de la Navidad.' },
+              { id: 'c18', type: 'DIÁLOGO', character: 'ABUELA', cue: 'voz en off', text: '—Las cosas más bonitas de la vida son las que compartimos con quienes queremos. Y algunas tradiciones merecen seguir pasando de generación en generación.' }
+            ]
+          },
+          {
+            id: 'o2_s4',
+            title: 'ESCENA 4. EL REGALO',
+            timecode: '01:10 – 01:25',
+            blocks: [
+              { id: 'c19', type: 'IMAGEN', character: '', cue: '', text: 'Volvemos al nieto. Está terminando de colocar las figuras del belén.' },
+              { id: 'c20', type: 'DIÁLOGO', character: 'ABUELA', cue: '', text: '—Por cierto, este año tengo una cosita para ti. Llevo mucho tiempo guardándola y creo que ya es hora de que la tengas tú.' },
+              { id: 'c21', type: 'DIÁLOGO', character: 'NIETO', cue: '', text: '—¿Y qué es, abuela?' },
+              { id: 'c22', type: 'DIÁLOGO', character: 'ABUELA', cue: 'sonriendo', text: '—¡Ya lo descubrirás en Nochebuena!' },
+              { id: 'c23', type: 'IMAGEN', character: '', cue: '', text: 'El nieto sonríe.' },
+              { id: 'c24', type: 'TRANSICIÓN', character: '', cue: '', text: 'Corte a un plano de una mesa preparada para la cena de Navidad. Manos sirviendo comida, copas, platos, familiares acercándose y abrazándose.' }
+            ]
+          },
+          {
+            id: 'o2_s5',
+            title: 'ESCENA 5. EL VERDADERO REGALO',
+            timecode: '01:25 – 01:35',
+            blocks: [
+              { id: 'c25', type: 'IMAGEN', character: '', cue: '', text: 'El nieto recibe un pequeño paquete de manos de su abuela. Primer plano de sus manos desenvolviendo el regalo. Lo abre. Dentro hay unas castañuelas, un pañuelo o una fotografía antigua de su abuela vestida de jotera. El nieto lo observa. Mira a su abuela y sonríe emocionado.' },
+              { id: 'c26', type: 'MÚSICA/AUDIO', character: '', cue: '', text: 'La música de jota alcanza su momento más emotivo.' },
+              { id: 'c27', type: 'TRANSICIÓN', character: '', cue: '', text: 'CORTE A NEGRO.' },
+              { id: 'c28', type: 'TEXTO EN PANTALLA', character: '', cue: '', text: '«Porque el mejor regalo de la Navidad no es el que está debajo del árbol, sino las personas que están alrededor de la mesa».\nZARAGOZA. LA NAVIDAD QUE NOS UNE.' }
+            ]
+          }
+        ],
+        shots: [
+          { scene: 'E1', duration: 6, title: 'Belén y encendido de luces', shotType: 'Plano Detalle', angle: 'Normal', movement: 'Estático/Suave', location: 'Casa', svgKey: 'belen_luces', customImg: '', description: 'Primeros planos del nieto colocando figuras en el belén y encendiendo las luces cálidas.', audio: 'Ambiente íntimo de casa, clic de luces.' },
+          { scene: 'E1', duration: 11, title: 'Llamada a la abuela y mirada al lado', shotType: 'Primer Plano', angle: 'Normal', movement: 'Cámara en mano sutil', location: 'Casa', svgKey: 'nieto_llamada', customImg: '', description: 'Coge el móvil, saluda a su abuela y recuerda la cafetería de chocolate con churros. Mira hacia un lado.', audio: 'NIETO: "¡Abuela!" / ABUELA: "¡Cariño! ¡Qué alegría!"' },
+          { scene: 'E2', duration: 7, title: 'Luces Calle Alfonso y El Pilar', shotType: 'Plano General', angle: 'Contrapicado', movement: 'Travelling', location: 'Calle Alfonso / Pilar', svgKey: 'luces_alfonso_pilar', customImg: '', description: 'Sensación de pasear por Zaragoza descubriendo las luces de Calle Alfonso y la Plaza del Pilar iluminada.', audio: 'ABUELA: "¡Ay, hijo! Cómo olvidarlo..."' },
+          { scene: 'E2', duration: 8, title: 'Mercado navideño y ferias', shotType: 'Plano Medio', angle: 'Normal', movement: 'Cámara lenta 60fps', location: 'Plaza del Pilar', svgKey: 'mercado_ferias', customImg: '', description: 'Puestos del mercado, niños mirando adornos, atracciones y ambiente de feria navideña.', audio: 'NIETO: "¡Nunca querías comprarme nada!" / ABUELA (riendo)' },
+          { scene: 'E2', duration: 8, title: 'Abuelos y nietos por el centro', shotType: 'Plano Medio', angle: 'Normal', movement: 'Teleobjetivo suave', location: 'Centro Zaragoza', svgKey: 'abuelos_nietos', customImg: '', description: 'Abuelo comprando algo a su nieto, abuela abrochando abrigo, manos cogidas paseando.', audio: 'ABUELA (nostálgica): "Qué rápido pasa el tiempo..."' },
+          { scene: 'E2', duration: 7, title: 'Niño fascinado ante el árbol', shotType: 'Contrapicado', angle: 'Contrapicado suave', movement: 'Cámara lenta 60fps', location: 'Plaza del Pilar', svgKey: 'nino_arbol', customImg: '', description: 'Un niño mirando fascinado el árbol de Navidad, manos pequeñas sujetando las de su abuelo y sonrisa.', audio: 'ABUELA: "Para ti todo era nuevo, todo te hacía ilusión..."' },
+          { scene: 'E3', duration: 6, title: 'Chica preparándose: manos y mantón', shotType: 'Primer Plano', angle: 'Normal', movement: 'Estático', location: 'Estudio Jota', svgKey: 'jota_manton', customImg: '', description: 'Una chica preparándose para bailar; primer plano de sus manos colocando el mantón con luz cálida lateral.', audio: 'Entra jota instrumental suave. ABUELA: "Yo también bailaba..."' },
+          { scene: 'E3', duration: 6, title: 'Castañuelas y zapatos al ritmo', shotType: 'Plano Detalle', angle: 'Picado', movement: 'Corte al compás', location: 'Estudio Jota', svgKey: 'jota_castanuelas_pies', customImg: '', description: 'Detalle rápido de las castañuelas chocando y los zapatos/alpargatas marcando el ritmo.', audio: 'NIETO: "¡Nunca me has contado eso!"' },
+          { scene: 'E3', duration: 11, title: 'Giro de falda y Plano General de Jota', shotType: 'Plano General', angle: 'Contrapicado', movement: 'Órbita lenta 60fps', location: 'Estudio / Pilar', svgKey: 'jota_giro_pilar', customImg: '', description: 'La falda girando y plano general ejecutando una jota, intercalado con Zaragoza y familias.', audio: 'ABUELA (V.O.): "Algunas tradiciones merecen seguir pasando..."' },
+          { scene: 'E4', duration: 9, title: 'Vuelta al nieto terminando el belén', shotType: 'Plano Medio', angle: 'Normal', movement: 'Estático', location: 'Casa', svgKey: 'belen_luces', customImg: '', description: 'El nieto termina de colocar las figuras del belén y sonríe al escuchar la sorpresa de su abuela.', audio: 'ABUELA: "Tengo una cosita para ti... ¡Ya lo descubrirás!"' },
+          { scene: 'E4', duration: 6, title: 'Transición mesa de Nochebuena', shotType: 'Cenital', angle: 'Cenital', movement: 'Encadenado rítmico', location: 'Casa familiar', svgKey: 'mesa_nochebuena', customImg: '', description: 'Mesa preparada para la cena: manos sirviendo comida, copas, platos y familiares abrazándose.', audio: 'Ambiente cálido de risas, copas y música creciendo.' },
+          { scene: 'E5', duration: 4, title: 'Entrega y apertura del paquete', shotType: 'Primer Plano', angle: 'Picado', movement: 'Travelling', location: 'Casa familiar', svgKey: 'regalo_manos', customImg: '', description: 'El nieto recibe el paquete de manos de su abuela y lo desenvuelve con cuidado.', audio: 'Música de jota subiendo con emoción.' },
+          { scene: 'E5', duration: 4, title: 'El regalo y mirada emocionada', shotType: 'Plano Detalle', angle: 'Normal', movement: 'Cámara lenta 60fps', location: 'Casa familiar', svgKey: 'nieto_llamada', customImg: '', description: 'Castañuelas / pañuelo / foto antigua de jotera; el nieto mira a su abuela y sonríe emocionado.', audio: 'Clímax emotivo de la jota instrumental.' },
+          { scene: 'E5', duration: 2, title: 'Corte a negro y texto final', shotType: 'Placa Gráfica', angle: 'Normal', movement: 'Fade out', location: 'Postproducción', svgKey: 'placa_final', customImg: '', description: 'CORTE A NEGRO y sobreimpresión del mensaje final navideño de Zaragoza.', audio: 'Fade out limpio de la jota.' }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 3. GESTIÓN DE ESTADO Y LOCALSTORAGE INDEPENDIENTE POR OPCIÓN
+    // =========================================================================
+    const STORAGE_VERSION = 'zgz_navidad_v2_';
+    let activeOptionId = localStorage.getItem(STORAGE_VERSION + 'active') || 'opt2'; // Opción 2 activa por defecto
+    let optionsData = {
+      opt1: loadOption('opt1'),
+      opt2: loadOption('opt2')
+    };
+
+    let currentTab = 'brief';
+    let scriptMode = 'read';
+    let scriptReadTheme = 'cream'; // 'cream' | 'dark'
+    let filterScene = 'Todas';
+    let showGuides = true;
+    let visualStyle = 'color';
+    let tempCustomImg = '';
+
+    function loadOption(optId) {
+      try {
+        const raw = localStorage.getItem(STORAGE_VERSION + optId);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.warn('Error leyendo localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_OPTIONS[optId]));
+    }
+
+    function getCurrent() {
+      return optionsData[activeOptionId];
+    }
+
+    function saveCurrent(notify = false) {
+      try {
+        localStorage.setItem(STORAGE_VERSION + activeOptionId, JSON.stringify(getCurrent()));
+        localStorage.setItem(STORAGE_VERSION + 'active', activeOptionId);
+        updateDurationIndicators();
+        if (notify) showToast('Cambios guardados en ' + (activeOptionId === 'opt1' ? 'Opción 1' : 'Opción 2'));
+      } catch (e) {
+        showToast('Aviso: almacenamiento local lleno');
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => el.classList.add('translate-y-20', 'opacity-0'), 2300);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function formatSec(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    // =========================================================================
+    // 4. SELECTOR DE OPCIÓN Y NAVEGACIÓN DE PESTAÑAS
+    // =========================================================================
+    function switchOption(optId) {
+      activeOptionId = optId;
+      localStorage.setItem(STORAGE_VERSION + 'active', optId);
+      filterScene = 'Todas';
+      updateOptionButtons();
+      renderBrief();
+      renderScript();
+      renderStoryboard();
+      updateDurationIndicators();
+      showToast('Cargada ' + (optId === 'opt1' ? 'Opción 1: Lo que no se pierde' : 'Opción 2: La Navidad que nos une'));
+    }
+
+    function updateOptionButtons() {
+      const btn1 = document.getElementById('opt-btn-opt1');
+      const btn2 = document.getElementById('opt-btn-opt2');
+      const activeCls1 = 'bg-sky-500/20 text-sky-200 border border-sky-500/40 shadow-sm';
+      const activeCls2 = 'bg-amber-500/20 text-amber-200 border border-amber-500/40 shadow-sm';
+      const idleCls = 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/70 border border-transparent';
+
+      btn1.className = `px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 ${activeOptionId === 'opt1' ? activeCls1 : idleCls}`;
+      btn2.className = `px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 ${activeOptionId === 'opt2' ? activeCls2 : idleCls}`;
+
+      document.getElementById('header-project-title').textContent = getCurrent().brief.title;
+      document.getElementById('brief-option-tag').textContent = activeOptionId === 'opt1' ? 'Opción 1 · Enfoque Introspectivo' : 'Opción 2 (Nueva) · Enfoque Dialogado';
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ['brief', 'script', 'storyboard'].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          view.classList.remove('hidden');
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap bg-amber-500 text-zinc-950 shadow-sm';
+        } else {
+          view.classList.add('hidden');
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900';
+        }
+      });
+      if (tab === 'script') renderScript();
+      if (tab === 'storyboard') renderStoryboard();
+    }
+
+    function updateDurationIndicators() {
+      const shots = getCurrent().shots;
+      const total = shots.reduce((acc, s) => acc + (parseInt(s.duration, 10) || 0), 0);
+      const pct = Math.min((total / 120) * 100, 100);
+
+      document.getElementById('shots-count-badge').textContent = shots.length;
+      document.getElementById('header-duration-text').textContent = `${formatSec(total)} / 2:00`;
+      document.getElementById('header-duration-bar').style.width = `${pct}%`;
+
+      const sbText = document.getElementById('sb-duration-text');
+      const sbBar = document.getElementById('sb-duration-bar');
+      const sbWarn = document.getElementById('sb-duration-warning');
+
+      sbBar.style.width = `${pct}%`;
+      let colorText = 'text-amber-400';
+      let colorBar = 'bg-amber-500';
+      let label = `${formatSec(total)} (Ideal 1:30–1:40)`;
+
+      if (total > 120) {
+        colorText = 'text-red-400';
+        colorBar = 'bg-red-500';
+        label = `${formatSec(total)} — ¡Excede 2:00!`;
+        sbWarn.classList.remove('hidden');
+      } else if (total >= 90 && total <= 100) {
+        colorText = 'text-emerald-400';
+        colorBar = 'bg-emerald-500';
+        label = `${formatSec(total)} · Rango perfecto`;
+        sbWarn.classList.add('hidden');
+      } else {
+        sbWarn.classList.add('hidden');
+      }
+
+      document.getElementById('header-duration-text').className = `text-xs font-bold ${colorText}`;
+      document.getElementById('header-duration-bar').className = `h-full rounded-full transition-all duration-300 ${colorBar}`;
+      sbText.textContent = label;
+      sbText.className = `font-bold ${colorText}`;
+      sbBar.className = `h-full rounded-full transition-all duration-300 ${colorBar}`;
+    }
+
+    // =========================================================================
+    // 5. PESTAÑA 1: BRIEF CREATIVO
+    // =========================================================================
+    function renderBrief() {
+      const b = getCurrent().brief;
+      document.getElementById('brief-title').value = b.title;
+      document.getElementById('brief-subtitle').value = b.subtitle;
+      document.getElementById('brief-concept').value = b.concept;
+      document.getElementById('brief-objective').value = b.objective;
+      document.getElementById('brief-jota').value = b.jota;
+      document.getElementById('brief-duration').value = b.duration;
+      document.getElementById('brief-tagline').value = b.tagline;
+      document.getElementById('brief-visual-notes').value = b.visualNotes;
+      document.getElementById('brief-sound-notes').value = b.soundNotes;
+
+      // Paleta cromática editable
+      document.getElementById('palette-container').innerHTML = b.palette.map((c, idx) => `
+        <div class="rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
+          <label class="block h-12 cursor-pointer relative" style="background-color: ${c.hex};">
+            <input type="color" value="${c.hex}" oninput="updatePaletteColor(${idx}, this.value)" class="opacity-0 absolute inset-0 w-full h-full cursor-pointer" />
+          </label>
+          <div class="p-2">
+            <p class="text-[11px] font-semibold text-zinc-200 truncate">${escapeHtml(c.name)}</p>
+            <p class="text-[10px] text-zinc-500 uppercase">${c.hex}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // Roles
+      document.getElementById('roles-container').innerHTML = b.roles.map((r, idx) => `
+        <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 flex flex-col sm:flex-row gap-3">
+          <div class="sm:w-1/3">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 block mb-1">${escapeHtml(r.role)}</span>
+            <input type="text" value="${escapeHtml(r.member)}" oninput="updateRole(${idx}, 'member', this.value)" class="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-zinc-100 focus:border-amber-500 outline-none" />
+          </div>
+          <div class="sm:w-2/3">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block mb-1">Responsabilidades</span>
+            <input type="text" value="${escapeHtml(r.tasks)}" oninput="updateRole(${idx}, 'tasks', this.value)" class="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs text-zinc-300 focus:border-amber-500 outline-none" />
+          </div>
+        </div>
+      `).join('');
+
+      renderChecklist();
+    }
+
+    function updatePaletteColor(idx, hex) {
+      getCurrent().brief.palette[idx].hex = hex;
+      saveCurrent();
+      renderBrief();
+    }
+
+    function updateRole(idx, field, val) {
+      getCurrent().brief.roles[idx][field] = val;
+      saveCurrent();
+    }
+
+    function renderChecklist() {
+      const list = getCurrent().brief.checklist;
+      const done = list.filter(i => i.done).length;
+      document.getElementById('checklist-progress').textContent = `${done}/${list.length}`;
+
+      document.getElementById('checklist-container').innerHTML = list.map((item, idx) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${item.done ? 'bg-emerald-500/10 border-emerald-500/25' : 'bg-zinc-950/70 border-zinc-800'} transition">
+          <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklist(${idx})" class="w-4 h-4 rounded accent-emerald-500 shrink-0" />
+            <span class="text-xs ${item.done ? 'line-through text-zinc-500' : 'text-zinc-200'} truncate">${escapeHtml(item.text)}</span>
+          </label>
+          <button onclick="deleteChecklist(${idx})" class="text-zinc-500 hover:text-red-400 p-1 no-print">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleChecklist(idx) {
+      getCurrent().brief.checklist[idx].done = !getCurrent().brief.checklist[idx].done;
+      saveCurrent();
+      renderChecklist();
+    }
+
+    function addChecklistItem() {
+      const inp = document.getElementById('new-checklist-input');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      getCurrent().brief.checklist.push({ text: txt, done: false });
+      inp.value = '';
+      saveCurrent(true);
+      renderChecklist();
+    }
+
+    function deleteChecklist(idx) {
+      getCurrent().brief.checklist.splice(idx, 1);
+      saveCurrent();
+      renderChecklist();
+    }
+
+    function bindBriefInputs() {
+      const map = {
+        'brief-title': 'title',
+        'brief-subtitle': 'subtitle',
+        'brief-concept': 'concept',
+        'brief-objective': 'objective',
+        'brief-jota': 'jota',
+        'brief-duration': 'duration',
+        'brief-tagline': 'tagline',
+        'brief-visual-notes': 'visualNotes',
+        'brief-sound-notes': 'soundNotes'
+      };
+      Object.entries(map).forEach(([elId, prop]) => {
+        document.getElementById(elId).addEventListener('input', e => {
+          getCurrent().brief[prop] = e.target.value;
+          if (prop === 'title') document.getElementById('header-project-title').textContent = e.target.value;
+          saveCurrent();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. PESTAÑA 2: GUION LITERARIO (LECTURA / EDICIÓN)
+    // =========================================================================
+    function setScriptMode(mode) {
+      scriptMode = mode;
+      renderScript();
+    }
+
+    function toggleScriptReadTheme() {
+      scriptReadTheme = scriptReadTheme === 'cream' ? 'dark' : 'cream';
+      renderScript();
+    }
+
+    function updateScriptMetrics() {
+      let words = 0;
+      getCurrent().scriptScenes.forEach(scene => {
+        scene.blocks.forEach(b => {
+          if (b.type === 'DIÁLOGO') {
+            const clean = b.text.replace(/[—–-]/g, ' ').trim();
+            if (clean) words += clean.split(/\s+/).length;
+          }
+        });
+      });
+      document.getElementById('script-word-count').textContent = words;
+      const estSec = Math.round(words / 2.35);
+      document.getElementById('script-est-time').textContent = `~${formatSec(estSec)}`;
+    }
+
+    function renderScript() {
+      const btnRead = document.getElementById('script-mode-read');
+      const btnEdit = document.getElementById('script-mode-edit');
+      const btnTheme = document.getElementById('script-theme-toggle');
+      const btnAdd = document.getElementById('btn-add-scene');
+
+      if (scriptMode === 'read') {
+        btnRead.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500 text-zinc-950 transition';
+        btnEdit.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-zinc-400 hover:text-zinc-100 transition';
+        btnTheme.classList.remove('hidden');
+        btnTheme.textContent = scriptReadTheme === 'cream' ? 'Tema: Papel Crema' : 'Tema: Alto Contraste Oscuro';
+        btnAdd.classList.add('hidden');
+      } else {
+        btnEdit.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500 text-zinc-950 transition';
+        btnRead.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-zinc-400 hover:text-zinc-100 transition';
+        btnTheme.classList.add('hidden');
+        btnAdd.classList.remove('hidden');
+      }
+
+      updateScriptMetrics();
+      const container = document.getElementById('script-content-container');
+      const data = getCurrent();
+
+      if (scriptMode === 'read') {
+        const isCream = scriptReadTheme === 'cream';
+        const paperCls = isCream
+          ? 'bg-[#FAF6EE] text-zinc-900 border-amber-900/15'
+          : 'bg-zinc-950 text-zinc-100 border-zinc-800';
+        const subTextCls = isCream ? 'text-zinc-600' : 'text-zinc-400';
+        const sceneHeadingCls = isCream ? 'text-red-900 border-stone-300' : 'text-amber-400 border-zinc-800';
+
+        container.innerHTML = `
+          <div class="${paperCls} rounded-2xl border shadow-2xl px-6 sm:px-14 py-10 sm:py-12 font-script leading-relaxed">
+            <div class="text-center pb-8 mb-8 border-b ${isCream ? 'border-stone-300' : 'border-zinc-800'}">
+              <p class="text-[11px] uppercase tracking-[0.25em] ${subTextCls} mb-2">Guion Literario</p>
+              <h2 class="text-2xl sm:text-3xl font-bold uppercase tracking-wide">${escapeHtml(data.brief.title)}</h2>
+              <p class="text-xs ${subTextCls} mt-2">${escapeHtml(data.brief.subtitle)}</p>
+              <p class="text-xs italic ${subTextCls} mt-4 max-w-2xl mx-auto">CONCEPTO: ${escapeHtml(data.brief.concept)}</p>
+            </div>
+            <div class="space-y-10">
+              ${data.scriptScenes.map(scene => `
+                <div class="space-y-4 print-break-inside-avoid">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2 border-b pb-1.5 ${sceneHeadingCls}">
+                    <h3 class="text-sm sm:text-base font-bold uppercase tracking-wide">${escapeHtml(scene.title)}</h3>
+                    <span class="text-xs font-bold opacity-80">${escapeHtml(scene.timecode)}</span>
+                  </div>
+                  <div class="space-y-4">
+                    ${scene.blocks.map(b => renderReadBlock(b, isCream)).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        // MODO EDICIÓN
+        container.innerHTML = `
+          <div class="space-y-6">
+            ${data.scriptScenes.map((scene, sIdx) => `
+              <div class="bg-panel rounded-2xl border border-zinc-800 shadow-xl overflow-hidden">
+                <div class="bg-zinc-950 px-5 py-3.5 border-b border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex flex-col sm:flex-row gap-2 flex-1">
+                    <input type="text" value="${escapeHtml(scene.title)}" oninput="updateSceneField(${sIdx}, 'title', this.value)" class="flex-1 font-bold text-sm text-amber-400 bg-transparent border-b border-transparent focus:border-amber-500 outline-none" />
+                    <input type="text" value="${escapeHtml(scene.timecode)}" oninput="updateSceneField(${sIdx}, 'timecode', this.value)" class="w-32 text-xs font-script text-sky-300 bg-zinc-900 px-2.5 py-1 rounded-lg border border-zinc-800 outline-none" />
+                  </div>
+                  <button onclick="deleteScriptScene(${sIdx})" class="text-xs text-zinc-500 hover:text-red-400 font-medium self-end sm:self-center">Eliminar escena</button>
+                </div>
+                <div class="p-4 sm:p-5 space-y-3">
+                  ${scene.blocks.map((b, bIdx) => `
+                    <div class="p-3 rounded-xl bg-zinc-950/70 border border-zinc-800/90 space-y-2">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <select onchange="updateBlockField(${sIdx}, ${bIdx}, 'type', this.value)" class="rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-amber-300 outline-none">
+                          ${['IMAGEN', 'DIÁLOGO', 'TRANSICIÓN', 'MÚSICA/AUDIO', 'TEXTO EN PANTALLA'].map(t => `<option value="${t}" ${b.type === t ? 'selected' : ''}>${t}</option>`).join('')}
+                        </select>
+                        ${b.type === 'DIÁLOGO' ? `
+                          <input type="text" placeholder="Personaje" value="${escapeHtml(b.character)}" oninput="updateBlockField(${sIdx}, ${bIdx}, 'character', this.value)" class="w-28 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-bold text-zinc-100 outline-none" />
+                          <input type="text" placeholder="Acotación (ej. riendo, V.O.)" value="${escapeHtml(b.cue)}" oninput="updateBlockField(${sIdx}, ${bIdx}, 'cue', this.value)" class="flex-1 min-w-[140px] rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs italic text-zinc-300 outline-none" />
+                        ` : ''}
+                        <div class="ml-auto flex items-center gap-1">
+                          <button onclick="moveBlock(${sIdx}, ${bIdx}, -1)" class="px-2 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 text-xs">↑</button>
+                          <button onclick="moveBlock(${sIdx}, ${bIdx}, 1)" class="px-2 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 text-xs">↓</button>
+                          <button onclick="deleteBlock(${sIdx}, ${bIdx})" class="px-2 py-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs">✕</button>
+                        </div>
+                      </div>
+                      <textarea rows="2" oninput="updateBlockField(${sIdx}, ${bIdx}, 'text', this.value)" class="w-full rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-2 text-xs font-script text-zinc-100 focus:border-amber-500 outline-none">${escapeHtml(b.text)}</textarea>
+                    </div>
+                  `).join('')}
+                  <button onclick="addBlock(${sIdx})" class="w-full py-2 rounded-xl border border-dashed border-zinc-700 text-xs font-semibold text-zinc-400 hover:border-amber-500 hover:text-amber-300 transition">
+                    + Añadir bloque a esta escena
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function renderReadBlock(b, isCream) {
+      const formattedText = escapeHtml(b.text).replace(/\n/g, '<br/>');
+      if (b.type === 'DIÁLOGO') {
+        return `
+          <div class="max-w-xl mx-auto my-3">
+            <p class="text-center text-xs font-bold tracking-widest ${isCream ? 'text-zinc-900' : 'text-amber-300'}">
+              ${escapeHtml(b.character || 'PERSONAJE')} ${b.cue ? `<span class="font-normal italic opacity-75">(${escapeHtml(b.cue)})</span>` : ''}
+            </p>
+            <p class="text-sm sm:text-[15px] text-center sm:text-left mt-0.5">${formattedText}</p>
+          </div>`;
+      }
+      if (b.type === 'TRANSICIÓN') {
+        return `<p class="text-right text-xs font-bold uppercase tracking-wider ${isCream ? 'text-amber-800' : 'text-sky-400'}">TRANSICIÓN: ${formattedText}</p>`;
+      }
+      if (b.type === 'MÚSICA/AUDIO') {
+        return `<p class="text-xs italic px-3 py-2 rounded-lg ${isCream ? 'bg-amber-900/5 text-amber-950' : 'bg-sky-500/10 text-sky-200'}">🎵 ${formattedText}</p>`;
+      }
+      if (b.type === 'TEXTO EN PANTALLA') {
+        return `
+          <div class="my-6 py-5 px-6 rounded-xl border text-center ${isCream ? 'bg-white border-stone-300' : 'bg-zinc-900 border-amber-500/30'}">
+            <p class="text-[10px] uppercase tracking-widest opacity-60 mb-1.5">Texto final en pantalla</p>
+            <p class="font-serif text-base font-bold">${formattedText}</p>
+          </div>`;
+      }
+      // IMAGEN / ACCIÓN
+      return `<p class="text-sm ${isCream ? 'text-zinc-700' : 'text-zinc-300'}"><span class="text-[10px] font-bold uppercase tracking-wider opacity-60 mr-1.5">[IMAGEN]</span>${formattedText}</p>`;
+    }
+
+    function updateSceneField(sIdx, field, val) {
+      getCurrent().scriptScenes[sIdx][field] = val;
+      saveCurrent();
+    }
+
+    function updateBlockField(sIdx, bIdx, field, val) {
+      getCurrent().scriptScenes[sIdx].blocks[bIdx][field] = val;
+      saveCurrent();
+      if (field === 'type') renderScript();
+      else updateScriptMetrics();
+    }
+
+    function moveBlock(sIdx, bIdx, dir) {
+      const arr = getCurrent().scriptScenes[sIdx].blocks;
+      const t = bIdx + dir;
+      if (t < 0 || t >= arr.length) return;
+      [arr[bIdx], arr[t]] = [arr[t], arr[bIdx]];
+      saveCurrent();
+      renderScript();
+    }
+
+    function addBlock(sIdx) {
+      getCurrent().scriptScenes[sIdx].blocks.push({ id: 'blk' + Date.now(), type: 'DIÁLOGO', character: 'NIETO', cue: '', text: '—' });
+      saveCurrent();
+      renderScript();
+    }
+
+    function deleteBlock(sIdx, bIdx) {
+      getCurrent().scriptScenes[sIdx].blocks.splice(bIdx, 1);
+      saveCurrent();
+      renderScript();
+    }
+
+    function addScriptScene() {
+      const n = getCurrent().scriptScenes.length + 1;
+      getCurrent().scriptScenes.push({
+        id: 'sc' + Date.now(),
+        title: `ESCENA ${n}. NUEVA ESCENA`,
+        timecode: '01:35 – 01:45',
+        blocks: [{ id: 'blk' + Date.now(), type: 'IMAGEN', character: '', cue: '', text: 'Descripción de la imagen...' }]
+      });
+      saveCurrent(true);
+      renderScript();
+    }
+
+    function deleteScriptScene(sIdx) {
+      getCurrent().scriptScenes.splice(sIdx, 1);
+      saveCurrent();
+      renderScript();
+    }
+
+    // =========================================================================
+    // 7. PESTAÑA 3: STORYBOARD Y PLANOS 9:16
+    // =========================================================================
+    function setSceneFilter(val) {
+      filterScene = val;
+      renderStoryboard();
+    }
+
+    function toggleGuides(val) {
+      showGuides = val;
+      renderStoryboard();
+    }
+
+    function setVisualStyle(style) {
+      visualStyle = style;
+      renderStoryboard();
+    }
+
+    function getGuidesOverlay() {
+      if (!showGuides) return '';
+      return `
+        <svg viewBox="0 0 180 320" class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="60" y1="0" x2="60" y2="320" stroke="#ffffff" stroke-width="0.6" opacity="0.28"/>
+          <line x1="120" y1="0" x2="120" y2="320" stroke="#ffffff" stroke-width="0.6" opacity="0.28"/>
+          <line x1="0" y1="106.6" x2="180" y2="106.6" stroke="#ffffff" stroke-width="0.6" opacity="0.28"/>
+          <line x1="0" y1="213.3" x2="180" y2="213.3" stroke="#ffffff" stroke-width="0.6" opacity="0.28"/>
+          <rect x="12" y="28" width="156" height="252" rx="4" fill="none" stroke="#f59e0b" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.5"/>
+        </svg>`;
+    }
+
+    function renderStoryboard() {
+      const shots = getCurrent().shots;
+      const scenes = ['Todas', ...new Set(shots.map(s => s.scene))];
+      if (!scenes.includes(filterScene)) filterScene = 'Todas';
+
+      // Render botones filtro escena
+      document.getElementById('scene-filters-container').innerHTML = `
+        <span class="text-[11px] font-semibold text-zinc-500 uppercase mr-1">Escena:</span>
+        ${scenes.map(sc => `
+          <button onclick="setSceneFilter('${escapeHtml(sc)}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${filterScene === sc ? 'bg-amber-500 text-zinc-950' : 'bg-zinc-950 text-zinc-400 hover:text-zinc-100 border border-zinc-800'}">
+            ${escapeHtml(sc)}
+          </button>
+        `).join('')}
+      `;
+
+      document.getElementById('style-btn-color').className = `px-2.5 py-1 rounded-lg font-semibold transition ${visualStyle === 'color' ? 'bg-amber-500 text-zinc-950' : 'text-zinc-400'}`;
+      document.getElementById('style-btn-sketch').className = `px-2.5 py-1 rounded-lg font-semibold transition ${visualStyle === 'sketch' ? 'bg-amber-500 text-zinc-950' : 'text-zinc-400'}`;
+
+      const filtered = shots
+        .map((shot, idx) => ({ shot, idx }))
+        .filter(({ shot }) => filterScene === 'Todas' || shot.scene === filterScene);
+
+      const grid = document.getElementById('storyboard-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-panel rounded-2xl border border-zinc-800 p-10 text-center text-sm text-zinc-500">No hay planos en este filtro.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(({ shot, idx }) => {
+        const num = String(idx + 1).padStart(2, '0');
+        const svgContent = shot.customImg
+          ? `<img src="${shot.customImg}" alt="${escapeHtml(shot.title)}" class="w-full h-full object-cover" />`
+          : (SVG_LIBRARY[shot.svgKey]?.svg || SVG_LIBRARY.belen_luces.svg);
+
+        return `
+          <article class="bg-panel rounded-2xl border border-zinc-800/90 shadow-xl hover:border-zinc-700 transition overflow-hidden flex flex-col print-break-inside-avoid">
+            <div class="px-4 py-2.5 bg-zinc-950/90 border-b border-zinc-800 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold">P${num}</span>
+                <span class="text-xs font-semibold text-sky-400 truncate">${escapeHtml(shot.scene)}</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <input type="number" min="1" max="60" value="${shot.duration}" onchange="quickUpdateDuration(${idx}, this.value)" class="w-11 text-center rounded-lg border border-zinc-800 bg-zinc-900 py-0.5 text-xs font-bold text-amber-400 outline-none" />
+                <span class="text-[11px] text-zinc-500">s</span>
+              </div>
+            </div>
+
+            <div class="p-4 flex gap-4 flex-1">
+              <!-- Marco 9:16 -->
+              <div class="w-28 sm:w-32 aspect-[9/16] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-700/80 shadow-inner shrink-0 relative ${visualStyle === 'sketch' ? 'storyboard-sketch' : ''}">
+                ${svgContent}
+                ${getGuidesOverlay()}
+                <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/70 text-[9px] font-bold text-amber-300">9:16</span>
+              </div>
+
+              <!-- Info técnica -->
+              <div class="flex-1 min-w-0 flex flex-col justify-between gap-2.5">
+                <div>
+                  <h4 class="font-serif text-base font-bold text-zinc-100 leading-snug mb-2">${escapeHtml(shot.title)}</h4>
+                  <div class="flex flex-wrap gap-1 mb-2">
+                    <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-200 text-[10px] font-semibold">${escapeHtml(shot.shotType)}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/20 text-[10px] font-semibold">${escapeHtml(shot.angle)}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/20 text-[10px] font-medium">${escapeHtml(shot.movement)}</span>
+                  </div>
+                  <p class="text-xs text-zinc-400 leading-relaxed">${escapeHtml(shot.description)}</p>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="p-2 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-script text-amber-200/90 leading-snug">
+                    🎙️ ${escapeHtml(shot.audio)}
+                  </div>
+                  <p class="text-[10px] text-zinc-500 truncate">📍 ${escapeHtml(shot.location)}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controles -->
+            <div class="px-4 py-2.5 bg-zinc-950/60 border-t border-zinc-800/80 flex items-center justify-between gap-2 no-print">
+              <div class="flex items-center gap-1">
+                <button onclick="moveShot(${idx}, -1)" class="px-2 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 text-xs" title="Mover izquierda">←</button>
+                <button onclick="moveShot(${idx}, 1)" class="px-2 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 text-xs" title="Mover derecha">→</button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="openShotModal(${idx})" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-amber-500 hover:text-zinc-950 text-zinc-200 text-xs font-semibold transition">Editar</button>
+                <button onclick="deleteShot(${idx})" class="px-2 py-1.5 rounded-lg hover:bg-red-500/20 text-red-400 text-xs" title="Eliminar">✕</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function quickUpdateDuration(idx, val) {
+      getCurrent().shots[idx].duration = Math.max(1, parseInt(val, 10) || 1);
+      saveCurrent();
+    }
+
+    function moveShot(idx, dir) {
+      const arr = getCurrent().shots;
+      const t = idx + dir;
+      if (t < 0 || t >= arr.length) return;
+      [arr[idx], arr[t]] = [arr[t], arr[idx]];
+      saveCurrent();
+      renderStoryboard();
+    }
+
+    function deleteShot(idx) {
+      getCurrent().shots.splice(idx, 1);
+      saveCurrent(true);
+      renderStoryboard();
+    }
+
+    function addNewShot() {
+      getCurrent().shots.push({
+        scene: filterScene === 'Todas' ? 'E2' : filterScene,
+        duration: 5,
+        title: 'Nuevo plano 9:16',
+        shotType: 'Plano Medio',
+        angle: 'Normal',
+        movement: 'Estático',
+        location: 'Centro Zaragoza',
+        svgKey: 'luces_alfonso_pilar',
+        customImg: '',
+        description: 'Descripción visual del nuevo plano.',
+        audio: 'Audio o diálogo asociado...'
+      });
+      saveCurrent();
+      renderStoryboard();
+      openShotModal(getCurrent().shots.length - 1);
+    }
+
+    // =========================================================================
+    // 8. MODAL EDITOR DE PLANO + GALERÍA SVG + SUBIDA BASE64
+    // =========================================================================
+    function populateSvgSelect() {
+      const sel = document.getElementById('edit-shot-svgKey');
+      sel.innerHTML = Object.entries(SVG_LIBRARY)
+        .map(([key, item]) => `<option value="${key}">${escapeHtml(item.label)}</option>`)
+        .join('');
+    }
+
+    function openShotModal(idx) {
+      const shot = getCurrent().shots[idx];
+      document.getElementById('edit-shot-index').value = idx;
+      document.getElementById('modal-shot-heading').textContent = `Editar Plano P${String(idx + 1).padStart(2, '0')}`;
+      document.getElementById('edit-shot-title').value = shot.title;
+      document.getElementById('edit-shot-duration').value = shot.duration;
+      document.getElementById('edit-shot-scene').value = shot.scene;
+      document.getElementById('edit-shot-location').value = shot.location;
+      document.getElementById('edit-shot-shotType').value = shot.shotType;
+      document.getElementById('edit-shot-angle').value = shot.angle;
+      document.getElementById('edit-shot-movement').value = shot.movement;
+      document.getElementById('edit-shot-description').value = shot.description;
+      document.getElementById('edit-shot-audio').value = shot.audio;
+      document.getElementById('edit-shot-svgKey').value = shot.svgKey || 'belen_luces';
+      document.getElementById('edit-shot-upload').value = '';
+      tempCustomImg = shot.customImg || '';
+      updateModalPreview();
+      document.getElementById('shot-modal').classList.remove('hidden');
+    }
+
+    function updateModalPreview() {
+      const preview = document.getElementById('modal-svg-preview');
+      const clearBtn = document.getElementById('btn-clear-custom-img');
+      const key = document.getElementById('edit-shot-svgKey').value;
+      if (tempCustomImg) {
+        preview.innerHTML = `<img src="${tempCustomImg}" class="w-full h-full object-cover" alt="Foto propia" />`;
+        clearBtn.classList.remove('hidden');
+      } else {
+        preview.innerHTML = SVG_LIBRARY[key]?.svg || SVG_LIBRARY.belen_luces.svg;
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    function handleImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        tempCustomImg = ev.target.result;
+        updateModalPreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCustomImage() {
+      tempCustomImg = '';
+      document.getElementById('edit-shot-upload').value = '';
+      updateModalPreview();
+    }
+
+    function saveShotModal() {
+      const idx = parseInt(document.getElementById('edit-shot-index').value, 10);
+      const shot = getCurrent().shots[idx];
+      shot.title = document.getElementById('edit-shot-title').value.trim() || 'Plano sin título';
+      shot.duration = Math.max(1, parseInt(document.getElementById('edit-shot-duration').value, 10) || 5);
+      shot.scene = document.getElementById('edit-shot-scene').value.trim() || 'E1';
+      shot.location = document.getElementById('edit-shot-location').value.trim();
+      shot.shotType = document.getElementById('edit-shot-shotType').value.trim();
+      shot.angle = document.getElementById('edit-shot-angle').value.trim();
+      shot.movement = document.getElementById('edit-shot-movement').value.trim();
+      shot.description = document.getElementById('edit-shot-description').value;
+      shot.audio = document.getElementById('edit-shot-audio').value;
+      shot.svgKey = document.getElementById('edit-shot-svgKey').value;
+      shot.customImg = tempCustomImg;
+
+      saveCurrent(true);
+      closeShotModal();
+      renderStoryboard();
+    }
+
+    function closeShotModal() {
+      document.getElementById('shot-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 9. COMPARAR, EXPORTAR JSON Y RESTABLECER
+    // =========================================================================
+    function openCompareModal() { document.getElementById('compare-modal').classList.remove('hidden'); }
+    function closeCompareModal() { document.getElementById('compare-modal').classList.add('hidden'); }
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+
+    function confirmResetOption() {
+      optionsData[activeOptionId] = JSON.parse(JSON.stringify(DEFAULT_OPTIONS[activeOptionId]));
+      saveCurrent();
+      closeResetModal();
+      updateOptionButtons();
+      renderBrief();
+      renderScript();
+      renderStoryboard();
+      showToast('Opción restablecida a los datos originales');
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(optionsData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `brief_navidad_zaragoza_2opciones_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON con ambas opciones exportado');
+    }
+
+    // =========================================================================
+    // 10. INICIALIZACIÓN
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      populateSvgSelect();
+      bindBriefInputs();
+      updateOptionButtons();
+      renderBrief();
+      updateDurationIndicators();
+      switchTab('brief');
+    });
+  </script>
+</body>
+</html>
